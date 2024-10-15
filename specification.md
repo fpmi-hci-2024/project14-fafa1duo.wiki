@@ -36,6 +36,6 @@ usecase "Publish Article" as UC6
 ```
 </details>
 
-![](spcification/spcification.png)
+![](specification/specification.png)
 
 ### Сценарий "Добавить статью"
