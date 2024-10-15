@@ -9,7 +9,7 @@
   <summary>Код диаграммы на языке PlantUML<summary>
 
 ```plantuml
-{@startuml
+@startuml
 left to right direction
 actor "biogger" as bl
 actor "viewer" as vw 
@@ -32,7 +32,7 @@ usecase "Publish Article" as UC6
  UC2 <|-- UC4
  UC2 <|-- UC5
  UC2 <|-- UC6
-@enduml}
+@enduml
 ```
 </details>
 
