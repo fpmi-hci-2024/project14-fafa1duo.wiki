@@ -2,15 +2,16 @@
 
 @startuml
 left to right direction
-actor "Food Critic" as fc
-rectangle Restaurant {
-  usecase "Eat Food" as UC1
-  usecase "Pay for Food" as UC2
-  usecase "Drink" as UC3
+actor "Music Listener" as ml
+rectangle MusicPlatform {
+  usecase "Listen to Music" as UC1
+  usecase "Create Playlist" as UC2
+  usecase "Share Music" as UC3
 }
-fc --> UC1
-fc --> UC2
-fc --> UC3
+ml --> UC1
+ml --> UC2
+ml --> UC3
 @enduml
+
 
 </div>
