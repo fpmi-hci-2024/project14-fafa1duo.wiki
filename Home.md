@@ -6,3 +6,6 @@
 * ﻿﻿[объектная модель](object-model)
 * ﻿﻿[Стратегия дизайна](design-strategy)
 * ﻿﻿[специификация](specification)
+* [Метод EventStorming](event-storming)
+* [Моделирование событий](event-modeling)
+* [Модель C4](c4-model)
