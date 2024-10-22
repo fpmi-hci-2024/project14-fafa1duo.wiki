@@ -99,3 +99,381 @@ stop
 </details>
 
 ![](specification/specification-2.png)
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--The article review process</summary>
+
+```plantuml
+@startuml
+start
+:Admin reviews new article;
+if (Article meets guidelines?) then (yes)
+  :Approve article;
+  :Publish article;
+else (no)
+  :Return article to author;
+  :Notify author of required changes;
+endif
+stop
+@enduml
+```
+</details>
+
+![](specification/specification-3.png)
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--User registration process</summary>
+
+```plantuml
+@startuml
+start
+:User enters registration details;
+:System validates input;
+if (Input valid?) then (yes)
+  :Create user account;
+  :Send verification email;
+  :User verifies email;
+  :Activate account;
+else (no)
+  :Display error message;
+  :Ask user to correct input;
+endif
+stop
+@enduml
+```
+</details>
+
+![](specification/specification-4.png)
+
+
+## Диаграмма классов
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--User registration process</summary>
+
+```plantuml
+@startuml
+class User {
+  -id: int
+  -username: string
+  -email: string
+  -country: string
+  -password_hash: string
+  +createArticle()
+  +commentOnArticle()
+}
+
+class Article {
+  -id: int
+  -title: string
+  -content: text
+  -country: string
+  -authorId: int
+  -audioSampleId: int
+  -createdAt: datetime
+  -updatedAt: datetime
+  +publish()
+  +edit()
+}
+
+class AudioSample {
+  -id: int
+  -filename: string
+  -duration: int
+  -articleId: int
+  +play()
+  +pause()
+}
+
+class Comment {
+  -id: int
+  -content: text
+  -userId: int
+  -articleId: int
+  -createdAt: datetime
+  +edit()
+  +delete()
+}
+
+class Tag {
+  -id: int
+  -name: string
+}
+
+User "1" -- "*" Article : writes
+Article "1" -- "1" AudioSample : has
+Article "*" -- "*" Tag : categorized by
+User "1" -- "*" Comment : writes
+Article "1" -- "*" Comment : has
+@enduml
+```
+</details>
+
+![](specification/specification-5.png)
+
+
+## Диаграммы последовательности
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--Creating an article</summary>
+
+```plantuml
+@startuml
+actor "Music Blogger" as Blogger
+participant "Blog System" as System
+database "Database" as DB
+
+Blogger -> System: Create Music Article
+System -> DB: Save Article and Music Data
+DB --> System: Save Successful
+System --> Blogger: Display Article
+@enduml
+```
+</details>
+
+![](specification/specification-6.png)
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--User registration</summary>
+
+```plantuml
+@startuml
+actor User
+participant "Registration Form" as Form
+participant "User Service" as UserService
+database "User Database" as DB
+
+User -> Form : Fill registration details
+Form -> UserService : Submit registration data
+UserService -> DB : Check if username exists
+DB --> UserService : Username availability
+alt Username available
+    UserService -> DB : Create new user
+    DB --> UserService : User created
+    UserService --> Form : Registration successful
+    Form --> User : Display success message
+else Username taken
+    UserService --> Form : Username already exists
+    Form --> User : Display error message
+end
+@enduml
+```
+</details>
+
+![](specification/specification-7.png)
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--Publishing an article</summary>
+
+```plantuml
+@startuml
+actor "Music Blogger" as Blogger
+participant "Article Form" as Form
+participant "Article Service" as ArticleService
+participant "Audio Service" as AudioService
+database "Article Database" as ArticleDB
+database "Audio Database" as AudioDB
+
+Blogger -> Form : Create new article
+Blogger -> Form : Upload audio sample
+Form -> AudioService : Submit audio file
+AudioService -> AudioDB : Store audio file
+AudioDB --> AudioService : Audio ID
+AudioService --> Form : Audio upload successful
+Blogger -> Form : Submit article
+Form -> ArticleService : Submit article data
+ArticleService -> ArticleDB : Store article
+ArticleDB --> ArticleService : Article stored
+ArticleService --> Form : Article published
+Form --> Blogger : Display success message
+@enduml
+```
+</details>
+
+![](specification/specification-8.png)
+
+
+## Диаграмма компонентов
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--Component Diagram</summary>
+
+```plantuml
+@startuml
+package "Frontend" {
+  [User Interface]
+  [Music Player]
+}
+
+package "Backend" {
+  [Article Service]
+  [Audio Management]
+  [User Service]
+}
+
+database "Database" {
+  [Article Data]
+  [Audio Data]
+  [User Data]
+}
+
+[User Interface] --> [Article Service]
+[User Interface] --> [User Service]
+[Music Player] --> [Audio Management]
+[Article Service] --> [Article Data]
+[Audio Management] --> [Audio Data]
+[User Service] --> [User Data]
+@enduml
+```
+</details>
+
+![](specification/specification-9.png)
+
+
+## Диаграмма пакетов
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--Packet Diagram</summary>
+
+```plantuml
+@startuml
+package "Frontend" {
+    [User Interface]
+    [Audio Player]
+}
+
+package "Backend" {
+    package "Services" {
+        [User Service]
+        [Article Service]
+        [Audio Service]
+    }
+    
+    package "Data Access" {
+        [User Repository]
+        [Article Repository]
+        [Audio Repository]
+    }
+}
+
+package "Database" {
+    database "User DB"
+    database "Article DB"
+    database "Audio DB"
+}
+
+[User Interface] --> [User Service]
+[User Interface] --> [Article Service]
+[Audio Player] --> [Audio Service]
+
+[User Service] --> [User Repository]
+[Article Service] --> [Article Repository]
+[Audio Service] --> [Audio Repository]
+
+[User Repository] --> [User DB]
+[Article Repository] --> [Article DB]
+[Audio Repository] --> [Audio DB]
+@enduml
+```
+</details>
+
+![](specification/specification-10.png)
+
+
+## Диаграмма развертывания
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--Deployment Diagram</summary>
+
+```plantuml
+@startuml
+node "User Device" {
+  [Web Browser]
+}
+
+cloud "Server" {
+  [Web Application]
+  [Audio Storage]
+}
+
+database "Database" {
+  [MongoDB]
+}
+
+[Web Browser] --> [Web Application] : HTTPS
+[Web Application] --> [Audio Storage] : File Access
+[Web Application] --> [MongoDB] : Data Access
+@enduml
+```
+</details>
+
+![](specification/specification-11.png)
+
+
+## Схема базы данных (ERD)
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--Deployment Diagram</summary>
+
+```plantuml
+@startuml
+!define table(x) class x << (T,#FFAAAA) >>
+!define primary_key(x) <u>x</u>
+hide methods
+hide stereotypes
+
+table(users) {
+  primary_key(id) : int
+  username : varchar
+  email : varchar
+  country : varchar
+  password_hash : varchar
+}
+
+table(articles) {
+  primary_key(id) : int
+  title : varchar
+  content : text
+  country : varchar
+  author_id : int
+  audio_sample_id : int
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+table(audio_samples) {
+  primary_key(id) : int
+  filename : varchar
+  duration : int
+  article_id : int
+}
+
+table(comments) {
+  primary_key(id) : int
+  content : text
+  user_id : int
+  article_id : int
+  created_at : timestamp
+}
+
+table(tags) {
+  primary_key(id) : int
+  name : varchar
+}
+
+table(article_tags) {
+  primary_key(article_id) : int
+  primary_key(tag_id) : int
+}
+
+users ||--o{ articles : writes
+users ||--o{ comments : writes
+articles ||--o{ comments : has
+articles ||--|| audio_samples : has
+articles }o--o{ tags : categorized by
+(articles, tags) .. article_tags
+@enduml
+```
+</details>
+
+![](specification/specification-12.png)
