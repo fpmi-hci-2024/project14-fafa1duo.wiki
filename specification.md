@@ -5,36 +5,97 @@
 Функциональные требования представлены в виде 'Use Case' диаграммы и сценария одного из вариантов испльзования.
 
 <details> 
-  <summary>Код диаграммы на языке PlantUML</summary>
+  <summary>Код диаграммы на языке PlantUML--Use Case Diagram</summary>
 
 ```plantuml
 @startuml
 left to right direction
-actor "biogger" as bl
-actor "viewer" as vw 
+actor "Music Blogger" as blogger
+actor "Visitor" as visitor
+actor "Admin" as admin
 
-rectangle Blog{
-usecase "View Article" as UC1
-usecase "Posting Article" as UC2
-usecase "Create Article" as UC3
-usecase "Edit Article" as UC4
-usecase "Delete Article" as UC5
-usecase "Publish Article" as UC6
+rectangle "Music Blog System" {
+  usecase "Login" as UC1
+  usecase "Register" as UC2
+  usecase "Create Music Article" as UC3
+  usecase "Upload Audio Sample" as UC4
+  usecase "Manage Articles" as UC5
+  usecase "Read Articles" as UC6
+  usecase "Listen to Audio Samples" as UC7
+  usecase "Comment on Articles" as UC8
+  usecase "Search Articles" as UC9
+  usecase "Review Articles" as UC10
 }
 
- bl --> UC1
- bl --> UC2
+blogger --> UC1
+blogger --> UC2
+blogger --> UC3
+blogger --> UC4
+blogger --> UC5
 
- vw --> UC2
+visitor --> UC6
+visitor --> UC7
+visitor --> UC8
+visitor --> UC9
 
- UC2 <|-- UC3
- UC2 <|-- UC4
- UC2 <|-- UC5
- UC2 <|-- UC6
+admin --> UC1
+admin --> UC10
+
+UC3 .> UC4 : includes
+UC6 .> UC7 : includes
 @enduml
 ```
 </details>
 
 ![](specification/specification.png)
 
-### Сценарий "Добавить статью"
+<details> 
+  <summary>Код диаграммы на языке PlantUML--Detailed Use Case Scenario</summary>
+
+```plantuml
+@startuml
+left to right direction
+actor "Music Blogger" as blogger
+rectangle "Create Music Article" {
+  usecase "Write Article Content" as UC1
+  usecase "Select Country (Belarus/China)" as UC2
+  usecase "Upload Audio Sample" as UC3
+  usecase "Add Tags" as UC4
+  usecase "Preview Article" as UC5
+}
+blogger --> UC1
+blogger --> UC2
+blogger --> UC3
+blogger --> UC4
+blogger --> UC5
+@enduml
+```
+</details>
+
+![](specification/specification-1.png)
+
+
+
+## Диаграммы деятельности
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--Creating a music article</summary>
+
+```plantuml
+@startuml
+start
+:Music Blogger Login;
+if (Authentication Successful?) then (yes)
+  :Create Music Article;
+  :Select Country (Belarus/China);
+  :Upload Music Sample;
+  :Publish Article;
+else (no)
+  :Display Error;
+endif
+stop
+@enduml
+```
+</details>
+
+![](specification/specification-2.png)
