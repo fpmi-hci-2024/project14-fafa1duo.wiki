@@ -48,3 +48,46 @@ stop
 </details>
 
 ![](event-modeling/event-modeling.png)
+
+
+## Подробный процесс мероприятия
+
+<details> 
+<summary>Код диаграммы на языке PlantUML--Event Model Overview</summary>
+
+```plantuml
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+' Article Creation Flow
+|UI|
+:Author clicks "Create Article";
+
+|Command|
+:InitiateArticleCreation;
+
+|Event|
+:ArticleCreationStarted;
+
+|View|
+:Display Article Editor;
+
+|Command|
+:SubmitArticleContent;
+
+|Event|
+:ArticleContentSubmitted;
+
+|Storage|
+:Store Article Data;
+
+|View|
+:Update Article List;
+:Display Success Message;
+
+stop
+@enduml
+```
+</details>
+
+![](event-modeling/event-modeling-1.png)
