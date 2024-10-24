@@ -3,6 +3,9 @@
 
 ## Крупномасштабное исследование (Big Picture)
 
+<details> 
+    <summary>Код диаграммы на языке PlantUML</summary>
+    
 ```plantuml
 @startuml BigPicture
 
@@ -59,6 +62,9 @@ audioUploaded --> storage
 
 
 ## моделирование бизнес-процессов(Process Modeling)
+
+<details> 
+    <summary>Код диаграммы на языке PlantUML</summary>
 
 ```plantuml
 @startuml ProcessModeling
@@ -126,6 +132,9 @@ changesNeeded -up-> addContent
 
 
 ## Архитектурные решения на уровне проектирования программного обеспечения(Software Design)
+
+<details> 
+    <summary>Код диаграммы на языке PlantUML</summary>
 
 ```plantuml
 @startuml SoftwareDesign
