@@ -9,3 +9,4 @@
 * [Метод EventStorming](event-storming)
 * [Моделирование событий](event-modeling)
 * [Модель C4](c4-model)
+* [Модель требований и список вариантов использования](Requirements-Model)
