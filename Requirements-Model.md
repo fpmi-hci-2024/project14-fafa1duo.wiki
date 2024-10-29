@@ -38,6 +38,9 @@
 
 ## 3. Диаграмма вариантов использования (Use Case Diagram)
 
+<details> 
+<summary>Код диаграммы на языке PlantUML</summary>
+
 ```plantuml
 @startuml
 left to right direction
