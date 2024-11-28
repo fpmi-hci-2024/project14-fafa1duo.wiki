@@ -12,4 +12,4 @@
 * [Требования и варианты использования](Requirements-Model)
 * [Модель базы данных](database-model)
 * [Спецификация API](specification-API)
-* [Юзабилити-тест](Usability Testing)
+* [Юзабилити-тест](Usability-Testing)
